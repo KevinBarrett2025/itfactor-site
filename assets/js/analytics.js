@@ -5,6 +5,8 @@
   const SUPPORT_MODAL_TRIGGER_SELECTOR = '[data-open="venmo"][data-cta-location]';
   const FOUNDER_PROFILE_SELECTOR = "a[data-founder-profile]";
   const TAKE_23_CAMPAIGN = "one_audition_one_app_take23";
+  const TAKE_23_SESSION_KEY = "itfactor.take23.expires";
+  const TAKE_23_WINDOW_MS = 30 * 60 * 1000;
 
   function track(eventName, params) {
     window.dataLayer = window.dataLayer || [];
@@ -40,9 +42,68 @@
 
   const pageType = pageTypeFromPath(window.location.pathname);
   const landingQuery = new URLSearchParams(window.location.search);
-  const isTake23Landing = landingQuery.get("utm_source") === "youtube" &&
-    landingQuery.get("utm_medium") === "organic_video" &&
-    landingQuery.get("utm_campaign") === TAKE_23_CAMPAIGN;
+  const isTake23Landing = [
+    ["utm_source", "youtube"],
+    ["utm_medium", "organic_video"],
+    ["utm_campaign", TAKE_23_CAMPAIGN]
+  ].every(([key, value]) => {
+    const values = landingQuery.getAll(key);
+    return values.length === 1 && values[0] === value;
+  });
+
+  function readTake23Expiry() {
+    try {
+      return Number(window.sessionStorage.getItem(TAKE_23_SESSION_KEY)) || 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  function take23ExpiryForArrival() {
+    const hasCampaignParameters = [...landingQuery.keys()].some(key => key.startsWith("utm_"));
+    const cameFromThisSite = document.referrer.startsWith(window.location.origin + "/");
+    if (!isTake23Landing && cameFromThisSite && !hasCampaignParameters) {
+      return readTake23Expiry();
+    }
+
+    const expiry = isTake23Landing ? Date.now() + TAKE_23_WINDOW_MS : 0;
+    try {
+      if (expiry) window.sessionStorage.setItem(TAKE_23_SESSION_KEY, String(expiry));
+      else window.sessionStorage.removeItem(TAKE_23_SESSION_KEY);
+    } catch {
+      // An exact tagged arrival still qualifies when tab storage is unavailable.
+    }
+    return expiry;
+  }
+
+  let take23Expiry = take23ExpiryForArrival();
+  const campaignDestination = pageType === "home"
+    ? document.querySelector('a[data-cta-location="homepage_take23_app_store"]')?.href
+    : null;
+  const homepageDestinations = new Map();
+
+  if (campaignDestination) {
+    document.querySelectorAll(
+      'a[data-cta-location="homepage_nav_app_store"], a[data-cta-location="homepage_hero_app_store"]'
+    ).forEach(link => homepageDestinations.set(link, link.getAttribute("href")));
+
+    let expiryTimer;
+    function syncHomepageDestinations() {
+      const remaining = take23Expiry - Date.now();
+      for (const [link, originalHref] of homepageDestinations) {
+        link.setAttribute("href", remaining > 0 ? campaignDestination : originalHref);
+      }
+      window.clearTimeout(expiryTimer);
+      if (remaining > 0) expiryTimer = window.setTimeout(syncHomepageDestinations, remaining);
+    }
+
+    syncHomepageDestinations();
+    window.addEventListener("pageshow", event => {
+      if (!event.persisted) return;
+      take23Expiry = readTake23Expiry();
+      syncHomepageDestinations();
+    });
+  }
 
   if (pageType === "founder") {
     track("founder_page_view", {
@@ -66,7 +127,13 @@
 
       const appStoreLink = event.target.closest(APP_STORE_SELECTOR);
       if (appStoreLink instanceof HTMLAnchorElement) {
-        const campaignId = appStoreLink.dataset.campaignId || (isTake23Landing ? TAKE_23_CAMPAIGN : null);
+        const originalHomepageHref = homepageDestinations.get(appStoreLink);
+        const isCampaignHomepageLink = originalHomepageHref && Date.now() < take23Expiry;
+        if (originalHomepageHref) {
+          appStoreLink.setAttribute("href", isCampaignHomepageLink ? campaignDestination : originalHomepageHref);
+        }
+        const campaignId = appStoreLink.dataset.campaignId ||
+          (Date.now() < take23Expiry && (isCampaignHomepageLink || isTake23Landing) ? TAKE_23_CAMPAIGN : null);
         track("app_store_click", {
           cta_location: ctaLocation(appStoreLink),
           page_type: pageType,
