@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://itfactor.studio/</loc>
     <lastmod>2026-07-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://itfactor.studio/videos/one-audition-one-app/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/iVJN3RX5I4w/hqdefault.jpg</video:thumbnail_loc>
+      <video:title>Self-Tape Auditions Shouldn't Be This Hard (Take 23) | iT Factor</video:title>
+      <video:description>The mic cuts out. The takes pile up. Watch Take 23, a short iT Factor commercial about how quickly a self-tape can turn into a production.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/iVJN3RX5I4w</video:player_loc>
+      <video:duration>31</video:duration>
+      <video:publication_date>2026-11-29T10:59:32-08:00</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://itfactor.studio/founder/kevin-barrett/</loc>
