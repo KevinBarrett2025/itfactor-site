@@ -4,6 +4,7 @@
   const VENMO_SELECTOR = 'a[data-support-type="venmo"]';
   const SUPPORT_MODAL_TRIGGER_SELECTOR = '[data-open="venmo"][data-cta-location]';
   const FOUNDER_PROFILE_SELECTOR = "a[data-founder-profile]";
+  const TAKE_23_CAMPAIGN = "one_audition_one_app_take23";
 
   function track(eventName, params) {
     window.dataLayer = window.dataLayer || [];
@@ -15,6 +16,7 @@
 
   function pageTypeFromPath(pathname) {
     if (pathname === "/") return "home";
+    if (/^\/videos\/one-audition-one-app(?:\/index\.html|\/)?$/.test(pathname)) return "video_watch";
     if (pathname === "/pricing" || pathname === "/pricing/" || pathname === "/pricing/index.html") return "pricing";
     if (pathname === "/guides" || pathname === "/guides/") return "guides_hub";
     if (pathname.startsWith("/guides/")) return "guide_article";
@@ -37,6 +39,10 @@
   }
 
   const pageType = pageTypeFromPath(window.location.pathname);
+  const landingQuery = new URLSearchParams(window.location.search);
+  const isTake23Landing = landingQuery.get("utm_source") === "youtube" &&
+    landingQuery.get("utm_medium") === "organic_video" &&
+    landingQuery.get("utm_campaign") === TAKE_23_CAMPAIGN;
 
   if (pageType === "founder") {
     track("founder_page_view", {
@@ -60,10 +66,12 @@
 
       const appStoreLink = event.target.closest(APP_STORE_SELECTOR);
       if (appStoreLink instanceof HTMLAnchorElement) {
+        const campaignId = appStoreLink.dataset.campaignId || (isTake23Landing ? TAKE_23_CAMPAIGN : null);
         track("app_store_click", {
           cta_location: ctaLocation(appStoreLink),
           page_type: pageType,
-          destination_url: destinationUrl(appStoreLink)
+          destination_url: destinationUrl(appStoreLink),
+          campaign_id: campaignId
         });
         return;
       }
