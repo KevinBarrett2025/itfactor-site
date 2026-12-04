@@ -321,7 +321,10 @@
       padding: clamp(28px, 4vw, 48px);
     }
 
+    .hero-proof { margin: 12px 0 0; font-size: 1rem; }
+    .hero-proof a { color: inherit; text-underline-offset: .2em; }
     .hero-copy {
+      align-self: start;
       position: relative;
       z-index: 1;
       max-width: 560px;
@@ -332,6 +335,7 @@
     }
 
     .hero-availability {
+      margin-top: 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1137,7 +1141,7 @@
         padding: 0;
       }
 
-      .quick-jump {
+      .quick-jump[data-target="top"] {
         display: inline-flex;
       }
     }
@@ -1201,9 +1205,9 @@
 
       <section class="hero surface" data-reveal style="--delay: 60ms;">
         <div class="hero-copy">
-          <div class="hero-status">
-            <p class="eyebrow">Now Available on the App Store</p>
-          </div>
+          <p class="eyebrow">iT Factor Self Tape Studio for iPhone</p>
+          <h1>Your entire self-tape studio in the palm of your hand.</h1>
+          <p class="hero-text">Record, compare takes, and export your audition on iPhone.</p>
           <div class="hero-availability">
             <a
               class="app-store-badge"
@@ -1222,35 +1226,8 @@
               </svg>
               <span class="app-store-copy">Download on the App Store</span>
             </a>
-            <button class="hero-support-cta" type="button" data-open="venmo" data-cta-location="homepage_hero_support">Support iT Factor</button>
           </div>
-          <p class="hero-supporting-note">
-            Built by casting for actors. Supported by people who believe in better self-tapes.
-          </p>
-
-          <div class="brand-lockup" aria-label="iT Factor Self Tape Studio">
-            <img
-              class="logo"
-              src="/assets/brand/logo-176-v1.webp"
-              alt="iT Factor logo"
-              width="88"
-              height="88"
-              loading="eager"
-              decoding="async"
-            />
-            <div>
-              <p class="brand-name">iT Factor</p>
-              <p class="brand-subtitle">Self Tape Studio</p>
-            </div>
-          </div>
-
-          <h1>The premium self tape studio built for working actors.</h1>
-          <p class="hero-text">
-            Record, organize, rate, edit, and export audition-ready takes on iPhone with a workflow
-            shaped by real casting expectations.
-          </p>
-
-          <div class="slogan-pill">Created by casting. Built for actors.</div>
+          <p class="hero-proof"><a href="/founder/kevin-barrett/">Created by casting. Built for actors.</a></p>
         </div>
 
         <figure class="hero-visual">
