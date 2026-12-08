@@ -1,0 +1,64 @@
+.zombly-launch .zombly-hero {
+  background: radial-gradient(ellipse at 100% 0%, #263c25, transparent 65%), #141c17;
+}
+.zombly-launch .zombly-hero .page-title {
+  max-width: 14ch;
+  font-size: clamp(2.35rem, 5.25vw, 5.15rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.zombly-launch .zombly-availability {
+  color: #c1ec92;
+  font-weight: 750;
+  letter-spacing: .04em;
+}
+.zombly-launch .zombly-hero .button {
+  background: #c1ec92;
+  border-color: #c1ec92;
+  color: #182113;
+  box-shadow: none;
+}
+.zombly-launch .zombly-hero a:focus-visible,
+.zombly-launch .zombly-section a:focus-visible {
+  outline: 3px solid #fbd69a;
+  outline-offset: 4px;
+}
+.zombly-launch .zombly-mark {
+  min-height: 0;
+  padding: clamp(20px, 3vw, 36px);
+}
+.zombly-launch .zombly-app-icon {
+  display: block;
+  width: clamp(104px, 14vw, 166px);
+  height: auto;
+  border-radius: 22%;
+  box-shadow: 0 16px 42px #080e0ab3;
+}
+.zombly-launch .zombly-card h3 {
+  text-wrap: balance;
+}
+@media (max-width: 600px) {
+  .zombly-launch .zombly-hero .page-title { max-width: 16ch; }
+  .zombly-launch .zombly-mark {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    text-align: left;
+    gap: 4px 16px;
+  }
+  .zombly-launch .zombly-app-icon {
+    grid-row: span 2;
+    width: 72px;
+  }
+}
+@media (max-width: 600px) {
+  .zombly-launch .zombly-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .zombly-launch .zombly-nav .nav-link {
+    width: auto;
+    min-height: 44px;
+    padding-inline: 12px;
+  }
+}
