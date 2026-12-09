@@ -8,7 +8,7 @@
     ['/tools/actor-size-card/', 'actor_size_card']
   ]);
   const catalog = new Set(window.iTFactorResourceIndex.map(item => item.url));
-  const cardEvents = new Set(['size_card_start', 'size_card_png_generated',
+  const cardEvents = new Set(['size_card_page_visit', 'size_card_start', 'size_card_png_generated',
     'size_card_pdf_generated', 'size_card_print_requested', 'app_store_click']);
   let gaStarted = false;
   window.dataLayer = [];
@@ -40,6 +40,7 @@
       page_referrer: '', ignore_referrer: true};
     if (surface === 'actor_size_card') {
       if (!cardEvents.has(event)) return;
+      Object.assign(payload, window.iTFactorCardAttribution.accept(data));
       if (event === 'app_store_click') payload.apple_campaign = 'size_card_web';
     } else if (event === 'site_search_used') {
       if (!Number.isInteger(result_count) || result_count < 0 || result_count > 10) return;

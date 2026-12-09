@@ -316,7 +316,7 @@
 
   function validateSocial(field) {
     const valid = !field.value.trim() || Boolean(window.sizeCardSocialURL(field.id, field.value.trim()));
-    field.setCustomValidity(valid ? '' : 'Enter a full https://' + field.id + '.com/ profile link.');
+    field.setCustomValidity(valid ? '' : 'Enter a direct HTTPS profile link for ' + field.labels[0].textContent + '.');
     if (valid) field.removeAttribute('aria-invalid');
     else field.setAttribute('aria-invalid', 'true');
   }

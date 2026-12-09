@@ -14,6 +14,7 @@
   <script src="./app.js" defer></script>
 <link rel="stylesheet" href="/assets/css/resource-center.css">
 <script defer src="/assets/js/resource-measurement.js"></script>
+<script defer src="/assets/js/size-card-attribution.js"></script>
 <script defer src="/assets/js/resource-analytics.js"></script>
 </head>
 <body>
@@ -39,6 +40,7 @@
 <a href="/founder/kevin-barrett/">About</a></nav></details>
     <a class="rc-search-link" href="/search/"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></a>
 
+    <a class="rc-download" href="https://apps.apple.com/us/app/it-factor-self-tape-studio/id6756082184">Download on the App Store</a>
   </div><!-- /rc:tool-nav -->
     </div>
   </header>
@@ -48,6 +50,13 @@
     <header class="intro">
       <h1 id="page-title">Free actor size card</h1>
       <p>Wardrobe asked for your sizes? Put the details they need on one card. Add a headshot, check the crop, then save your PDF or PNG.</p>
+      <details class="card-example">
+        <summary>View example size card</summary>
+        <figure>
+          <img src="/assets/tools/actor-size-card/example.png" alt="Example actor size card with a studio headshot, fictional measurements, contact information and representation." width="1224" height="792" loading="lazy">
+          <figcaption>Example with fictional details. <a href="/assets/tools/actor-size-card/example.pdf" target="_blank" rel="noopener">Open example PDF</a></figcaption>
+        </figure>
+      </details>
     </header>
 
     <noscript><p class="notice">Enable JavaScript to preview and export your card. Your entries stay in this browser tab.</p></noscript>
@@ -146,8 +155,9 @@
           </details>
           <details class="optional-section">
             <summary>Social profile links</summary>
+            <p class="help" id="social-help">Social profile icons are clickable in your downloaded PDF, allowing casting, wardrobe and representatives to visit the profiles you've included. PNG and printed cards are static.</p>
             <label for="include-social" class="check-option"><input type="checkbox" id="include-social" aria-controls="social-fields" checked>Show social links on card</label>
-            <fieldset id="social-fields" class="field-grid group-fields" aria-label="Social profile fields">
+            <fieldset id="social-fields" class="field-grid group-fields" aria-label="Social profile fields" aria-describedby="social-help">
               <div><label for="instagram">Instagram</label><input type="url" id="instagram" autocomplete="off" maxlength="180" spellcheck="false" placeholder="https://…" data-card-label="Instagram" data-card-group="social"></div>
               <div><label for="facebook">Facebook</label><input type="url" id="facebook" autocomplete="off" maxlength="180" spellcheck="false" placeholder="https://…" data-card-label="Facebook" data-card-group="social"></div>
               <div><label for="tiktok">TikTok</label><input type="url" id="tiktok" autocomplete="off" maxlength="180" spellcheck="false" placeholder="https://…" data-card-label="TikTok" data-card-group="social"></div>
