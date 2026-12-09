@@ -13,6 +13,8 @@
   let linkClick;
   let allowed = false;
   let arrival;
+  let recordedVisit = false;
+  let attribution;
   try {
     allowed = sessionStorage.getItem(consentKey) === 'yes';
     arrival = JSON.parse(sessionStorage.getItem(handoffKey));
@@ -34,11 +36,29 @@
     frame.src = receiver + '/resource-measurement/';
     const activeFrame = frame;
     frame.addEventListener('load', () => {
-      if (frame !== activeFrame) return;
+      if (frame !== activeFrame || !allowed) return;
       loaded = true;
+      if (path === '/tools/actor-size-card/' && !recordedVisit) {
+        send({event:'size_card_page_visit', path, ...cardAttribution()});
+        recordedVisit = true;
+      }
       queue.splice(0).forEach(send);
     }, {once: true});
-    document.body.append(frame);
+    (document.body || document.documentElement).append(frame);
+  }
+
+  function cardAttribution() {
+    attribution ??= window.iTFactorCardAttribution?.classify(location.search, document.referrer) ||
+      {card_source:'direct_or_unknown'};
+    return attribution;
+  }
+
+  function disable() {
+    frame?.remove();
+    frame = null;
+    loaded = false;
+    queue.length = 0;
+    linkClick = null;
   }
 
   if (allowed && arrival?.target === path && Date.now() < arrival.expires &&
@@ -60,6 +80,12 @@
   status.textContent = allowed ? ' On' : ' Off';
   settings.append(button, status);
   (document.querySelector('footer') || document.body).append(settings);
+  function reflectConsent() {
+    if (allowed) enable();
+    else disable();
+    button.setAttribute('aria-pressed', String(allowed));
+    status.textContent = allowed ? ' On' : ' Off';
+  }
   button.addEventListener('click', () => {
     allowed = !allowed;
     try {
@@ -69,21 +95,19 @@
         sessionStorage.removeItem(handoffKey);
       }
     } catch {}
-    if (allowed) enable();
-    else {
-      frame?.remove();
-      frame = null;
-      loaded = false;
-      queue.length = 0;
-    }
-    button.setAttribute('aria-pressed', String(allowed));
-    status.textContent = allowed ? ' On' : ' Off';
+    reflectConsent();
+  });
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    try { allowed = sessionStorage.getItem(consentKey) === 'yes'; } catch {}
+    reflectConsent();
   });
 
   document.addEventListener('itfactor:measurement', ({detail}) => {
     if (!allowed) return;
     const {event, result_count, result_id} = detail || {};
     const payload = {event, path, result_count, result_id};
+    if (path === '/tools/actor-size-card/') Object.assign(payload, cardAttribution());
     if (event !== 'site_search_result_click') {
       send(payload);
       return;

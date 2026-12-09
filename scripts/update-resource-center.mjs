@@ -69,7 +69,22 @@ ${search ? '<meta name="robots" content="noindex,follow">' + searchScripts : ''}
 function cards(items) {
   return '<div class="rc-card-grid">' + items.map(({title, url, description}) => `<article class="rc-card"><h3><a href="${url}">${esc(title)}</a></h3><p>${esc(description)}</p></article>`).join('') + '</div>';
 }
-standalone('/tools/', 'Free Tools', 'Practical tools for auditions and wardrobe requests.', cards(entries.filter(entry => entry.category === 'Free Tools')));
+function toolCard({title, url, description, preview, previewAlt, features, action}) {
+  return `<article class="rc-tool-card">
+    <figure><img src="${preview}" width="1224" height="792" alt="${esc(previewAlt)}"><figcaption>Example with fictional details</figcaption></figure>
+    <div class="rc-tool-card-body"><h2>${esc(title)}</h2><p>${esc(description)}</p>
+    <ul>${features.map(feature => '<li>' + esc(feature) + '</li>').join('')}</ul>
+    <a class="rc-download rc-tool-action" href="${url}">${esc(action)}</a></div>
+  </article>`;
+}
+standalone('/tools/', 'Free Tools', 'Practical tools for auditions and wardrobe requests.', toolCard({
+  title: 'Actor Size Card Creator', url: tool,
+  description: 'Put the measurements wardrobe requested into one card. Add a headshot and representation details if you like.',
+  preview: '/assets/tools/actor-size-card/example.png',
+  previewAlt: 'Example actor size card showing a studio headshot, fictional measurements, contact information and representation.',
+  features: ['Download PDF or PNG', 'Clickable social profile links in PDF exports', 'No account or email required', 'Personal card information stays on your device'],
+  action: 'Create your free size card'
+}));
 standalone(resources, 'Actor Resources', 'Find practical advice for preparing, recording and submitting your self-tape.', cards(entries.filter(entry => entry.category === 'Actor Resources')) + '<h2 class="rc-subtitle">Free Tools</h2>' + cards(entries.filter(entry => entry.category === 'Free Tools')) + '<h2 class="rc-subtitle">App guides and support</h2>' + cards([{title: 'Help Center', url: '/guides/', description: 'Find instructions for recording, reviewing and exporting in iT Factor.'}, entries.at(-1)]));
 standalone('/search/', 'Search', 'Find free tools, self-tape advice, app instructions and answers.', searchBox, true);
 
@@ -145,7 +160,7 @@ for (const route of ['/', '/pricing/', '/founder/kevin-barrett/', '/guides/', '/
 }
 let toolHtml = read(fileFor(tool));
 if (!toolHtml.includes(css)) toolHtml = toolHtml.replace('</head>', css + '\n' + measurement + '\n</head>');
-const toolNav = sectionMarker('tool-nav', nav(tool, ''));
+const toolNav = sectionMarker('tool-nav', nav(tool));
 if (sectionPattern('tool-nav').test(toolHtml)) toolHtml = toolHtml.replace(sectionPattern('tool-nav'), toolNav);
 else toolHtml = toolHtml.replace(/<a class="guide-link"[\s\S]*?<\/a>/, toolNav);
 const toolCrumbs = sectionMarker('tool-crumbs', crumbs(tool, 'Actor Size Card Creator') + '<a class="rc-native-guide" href="/guides/size-card-creator/">Size Card Creator in the iPhone app</a>');

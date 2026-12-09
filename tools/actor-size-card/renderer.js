@@ -130,12 +130,40 @@
     ctx.restore();
   }
 
+  const profileHosts = {
+    instagram: new Set(['instagram.com', 'www.instagram.com']),
+    facebook: new Set(['facebook.com', 'www.facebook.com', 'm.facebook.com', 'web.facebook.com']),
+    tiktok: new Set(['tiktok.com', 'www.tiktok.com', 'm.tiktok.com']),
+    imdb: new Set(['imdb.com', 'www.imdb.com', 'm.imdb.com'])
+  };
+  const instagramSections = new Set(['accounts', 'about', 'api', 'developer', 'direct',
+    'explore', 'legal', 'oauth', 'p', 'reel', 'reels', 'share', 'stories', 'tv', 'web']);
+  const facebookSections = new Set(['about', 'ads', 'business', 'dialog', 'events', 'friends',
+    'gaming', 'groups', 'help', 'home.php', 'l.php', 'login', 'login.php', 'marketplace',
+    'me', 'messaging', 'notifications', 'oauth', 'pages', 'people', 'permalink.php', 'photo',
+    'photo.php', 'plugins', 'privacy', 'recover', 'reel', 'reels', 'search', 'settings',
+    'share', 'share.php', 'sharer', 'sharer.php', 'story.php', 'watch']);
+
   function socialURL(platform, value) {
     try {
       const url = new URL(value);
-      if (url.protocol !== 'https:' || url.username || url.password) return null;
-      const domain = platform === 'imdb' ? 'imdb.com' : platform + '.com';
-      return url.hostname === domain || url.hostname.endsWith('.' + domain) ? url.href : null;
+      if (url.protocol !== 'https:' || url.username || url.password || url.port ||
+          !profileHosts[platform]?.has(url.hostname)) return null;
+      const path = url.pathname;
+      const slug = path.replace(/^\/|\/$/g, '');
+      if (platform === 'instagram' &&
+          (!/^[a-z0-9._]{1,30}$/i.test(slug) || instagramSections.has(slug.toLowerCase()))) return null;
+      if (platform === 'tiktok' && !/^\/@[a-z0-9._]{1,24}\/?$/i.test(path)) return null;
+      if (platform === 'imdb' && !/^\/name\/nm\d+\/?$/.test(path)) return null;
+      if (platform === 'facebook' && path === '/profile.php') {
+        const ids = url.searchParams.getAll('id');
+        return ids.length === 1 && /^\d+$/.test(ids[0]) ?
+          'https://www.facebook.com/profile.php?id=' + ids[0] : null;
+      }
+      if (platform === 'facebook' &&
+          !/^\/(?:people|pages)\/[a-z0-9._-]+\/\d+\/?$/i.test(path) &&
+          (!/^[a-z0-9.]+$/i.test(slug) || facebookSections.has(slug.toLowerCase()))) return null;
+      return 'https://www.' + platform + '.com' + path;
     } catch { return null; }
   }
 

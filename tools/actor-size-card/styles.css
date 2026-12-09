@@ -46,6 +46,11 @@ button, a, input, select { -webkit-tap-highlight-color: transparent; }
 h1, h2, h3, p { margin: 0; }
 h1 { max-width: 100%; font-size: clamp(2.65rem, 6.4vw, 5.35rem); line-height: .98; letter-spacing: -.065em; font-weight: 650; }
 .intro p { max-width: 40rem; margin-top: 1rem; color: #514952; font-size: clamp(1rem, 1.6vw, 1.19rem); line-height: 1.5; }
+.card-example { max-width: 38rem; margin-top: 1rem; }
+.card-example summary { display: list-item; width: fit-content; min-height: 44px; padding: .58rem .8rem; border: 1px solid #baa5c8; border-radius: .38rem; background: #faf6fe; color: #493058; font-weight: 650; cursor: pointer; }
+.card-example figure { margin: .85rem 0 0; }
+.card-example img { display: block; width: 100%; height: auto; border: 1px solid #d5cbde; border-radius: .55rem; }
+.card-example figcaption { margin-top: .45rem; font-size: .9rem; }
 .notice { padding: 1rem; margin-bottom: 1rem; border: 1px solid var(--line); background: white; }
 .workspace { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.22fr); gap: clamp(1.5rem, 3vw, 2.75rem); align-items: start; }
 .details, .preview { min-width: 0; }
