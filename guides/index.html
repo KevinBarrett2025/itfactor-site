@@ -36,7 +36,8 @@
   />
   <meta name="twitter:image" content="https://itfactor.studio/assets/marketing/Hero.png" />
   <meta name="twitter:image:alt" content="iT Factor hero marketing image showing an actor recording a self tape with the app on iPhone" />
-  <!-- Google Tag Manager -->
+  <script src="/assets/js/legacy-search.js"></script>
+<!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -45,6 +46,11 @@
   <!-- End Google Tag Manager -->
   <script defer src="/assets/js/analytics.js"></script>
   <script defer src="/assets/js/guides-hub.js"></script>
+<link rel="stylesheet" href="/assets/css/resource-center.css">
+<script defer src="/assets/js/resource-index.js"></script>
+<script defer src="/assets/js/resource-search.js"></script>
+<script defer src="/assets/js/resource-measurement.js"></script>
+<script defer src="/assets/js/resource-analytics.js"></script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -53,7 +59,7 @@
   <!-- End Google Tag Manager (noscript) -->
   <div class="site-shell">
     <main class="page">
-      <header class="topbar">
+      <header class="topbar rc-header">
         <a class="brand-link" href="/">
           <img src="/assets/brand/logo-176-v1.webp" alt="iT Factor logo" width="44" height="44" loading="eager" decoding="async" />
           <span class="brand-copy">
@@ -61,13 +67,48 @@
             <span>Self Tape Studio</span>
           </span>
         </a>
-        <nav class="nav" aria-label="Primary">
-          <a class="nav-link" href="/">Home</a>
-          <a class="nav-link is-current" href="/guides/">Help Center</a>
-          <a class="nav-link" href="/pricing/">Pricing</a>
-          <a class="button" href="https://apps.apple.com/us/app/it-factor-self-tape-studio/id6756082184?utm_source=itfactor.studio&utm_medium=website&utm_campaign=guides_hub" target="_blank" rel="noopener noreferrer" data-app-store-link data-cta-location="guides_hub_nav_app_store">Download</a>
-        </nav>
+        <!-- rc:nav --><div class="rc-primary">
+    <nav aria-label="Primary" class="rc-desktop-nav"><a href="/">The App</a>
+<a href="/tools/">Free Tools</a>
+<a href="/resources/">Actor Resources</a>
+<a href="/guides/" aria-current="page">Help Center</a>
+<a href="/pricing/">Pricing</a>
+<a href="/founder/kevin-barrett/">About</a></nav>
+    <details class="rc-mobile-menu"><summary>Menu</summary><nav aria-label="Primary"><a href="/">The App</a>
+<a href="/tools/">Free Tools</a>
+<a href="/resources/">Actor Resources</a>
+<a href="/guides/" aria-current="page">Help Center</a>
+<a href="/pricing/">Pricing</a>
+<a href="/founder/kevin-barrett/">About</a></nav></details>
+    <a class="rc-search-link" href="/search/"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></a>
+
+    <a class="button rc-download" href="https://apps.apple.com/us/app/it-factor-self-tape-studio/id6756082184?utm_source=itfactor.studio&utm_medium=website&utm_campaign=guides_hub" target="_blank" rel="noopener noreferrer" data-app-store-link data-cta-location="guides_hub_nav_app_store">Download on the App Store</a>
+  </div><!-- /rc:nav -->
       </header>
+<div class="rc-layout"><!-- rc:sidebar --><aside class="rc-sidebar"><nav class="rc-sidebar-nav" aria-label="Resource Center"><a class="rc-side-home" href="/resources/">Resource Center</a><details class="rc-side-group">
+    <summary>Free Tools</summary><ul><li><a href="/tools/actor-size-card/">Actor Size Card Creator</a></li></ul>
+  </details>
+<details class="rc-side-group">
+    <summary>Actor Resources</summary><ul><li><a href="/guides/self-tape-checklist-for-actors/">Self-tape essentials</a></li><li><a href="/guides/how-to-film-a-professional-self-tape-on-iphone/">Lighting and audio</a></li><li><a href="/guides/how-to-slate-for-a-self-tape/">Slating</a></li><li><a href="/guides/best-self-tape-app-for-actors/">Submission guidance</a></li><li><a href="/guides/how-casting-directors-evaluate-self-tapes/">Industry insights</a></li></ul>
+  </details>
+<details class="rc-side-group" open>
+    <summary>iT Factor App Guides</summary><ul><li><a href="/guides/first-day-with-itfactor/">Getting started</a></li><li><a href="/guides/actor-kit/">ActorKit</a></li><li><a href="/guides/camera-recording-session/">Recording</a></li><li><a href="/guides/take-review/">Editing and review</a></li><li><a href="/guides/exporting-projects/">Exporting and sharing</a></li><li><a href="/guides/size-card-creator/">Size Card Creator in the app</a></li><li><a href="/guides/actor-profile-wizard/">Actor profile</a></li><li><a href="/guides/new-project-wizard/">New project</a></li><li><a href="/guides/home-screen/">Home screen</a></li><li><a href="/guides/project-lobby/">Project lobby</a></li><li><a href="/guides/archiving-projects/">Archiving projects</a></li><li><a href="/guides/backups-and-restore/">Backup and restore</a></li><li><a href="/guides/app-settings/">App settings</a></li><li><a href="/guides/notifications/">Notifications</a></li></ul>
+  </details>
+<details class="rc-side-group">
+    <summary>FAQ &amp; Support</summary><ul><li><a href="/faq/">Frequently asked questions</a></li></ul>
+  </details></nav>
+  <details class="rc-resource-drawer"><summary>Browse resources</summary><nav aria-label="Resource Center"><a class="rc-side-home" href="/resources/">Resource Center</a><details class="rc-side-group">
+    <summary>Free Tools</summary><ul><li><a href="/tools/actor-size-card/">Actor Size Card Creator</a></li></ul>
+  </details>
+<details class="rc-side-group">
+    <summary>Actor Resources</summary><ul><li><a href="/guides/self-tape-checklist-for-actors/">Self-tape essentials</a></li><li><a href="/guides/how-to-film-a-professional-self-tape-on-iphone/">Lighting and audio</a></li><li><a href="/guides/how-to-slate-for-a-self-tape/">Slating</a></li><li><a href="/guides/best-self-tape-app-for-actors/">Submission guidance</a></li><li><a href="/guides/how-casting-directors-evaluate-self-tapes/">Industry insights</a></li></ul>
+  </details>
+<details class="rc-side-group" open>
+    <summary>iT Factor App Guides</summary><ul><li><a href="/guides/first-day-with-itfactor/">Getting started</a></li><li><a href="/guides/actor-kit/">ActorKit</a></li><li><a href="/guides/camera-recording-session/">Recording</a></li><li><a href="/guides/take-review/">Editing and review</a></li><li><a href="/guides/exporting-projects/">Exporting and sharing</a></li><li><a href="/guides/size-card-creator/">Size Card Creator in the app</a></li><li><a href="/guides/actor-profile-wizard/">Actor profile</a></li><li><a href="/guides/new-project-wizard/">New project</a></li><li><a href="/guides/home-screen/">Home screen</a></li><li><a href="/guides/project-lobby/">Project lobby</a></li><li><a href="/guides/archiving-projects/">Archiving projects</a></li><li><a href="/guides/backups-and-restore/">Backup and restore</a></li><li><a href="/guides/app-settings/">App settings</a></li><li><a href="/guides/notifications/">Notifications</a></li></ul>
+  </details>
+<details class="rc-side-group">
+    <summary>FAQ &amp; Support</summary><ul><li><a href="/faq/">Frequently asked questions</a></li></ul>
+  </details></nav></details></aside><!-- /rc:sidebar --><div class="rc-content">
 
       <section class="hero-panel hero-panel--single surface">
         <div class="hero-copy">
@@ -96,18 +137,16 @@
             Search by task, filter by content type, browse by topic, or jump straight into the app
             guide or craft article you need.
           </p>
-          <form class="search-form" action="/guides/" method="get">
-            <label class="sr-only" for="guide-search">Search iT Factor help topics</label>
-            <input
-              class="search-input"
-              id="guide-search"
-              name="q"
-              type="search"
-              placeholder="Search help topics, like profile, project, export, reminders, or self tape"
-              data-guide-search-input
-            />
-            <button class="button" type="submit">Search Help</button>
-          </form>
+          <!-- rc:search --><div class="rc-search" role="search" aria-label="Search iT Factor">
+  <div data-rc-interface hidden>
+    <label for="site-search-input">Search iT Factor</label>
+    <input id="site-search-input" type="search" placeholder="Try “size card” or “PIP slate”" autocomplete="off" spellcheck="false" maxlength="120" aria-controls="site-search-results">
+    <p class="rc-search-status" role="status"></p>
+    <ol id="site-search-results"></ol>
+    <p data-rc-empty hidden>Try a shorter phrase such as “slate,” “export,” or “size card.” You can also <a href="/resources/">browse resources</a> or <a href="/faq/">open the FAQ</a>.</p>
+  </div>
+  <noscript><p>Browse <a href="/resources/">actor resources</a>, <a href="/guides/">app guides</a>, or <a href="/faq/">frequently asked questions</a>.</p></noscript>
+</div><!-- /rc:search -->
           <div class="filter-group">
             <p class="filter-group-label">Browse by content type</p>
             <div class="filter-chip-row" aria-label="Browse guide content types">
@@ -732,7 +771,8 @@
         </div>
         <div>© <span id="year"></span> iT Factor — Self Tape Studio</div>
       </footer>
-    </main>
+    </div></div>
+</main>
   </div>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();

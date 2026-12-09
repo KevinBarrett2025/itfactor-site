@@ -11,3 +11,10 @@
 
 /assets/marketing/webp-v1/*
   Cache-Control: public, max-age=31536000, immutable
+
+/resource-measurement/*
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src https://*.google-analytics.com https://*.googletagmanager.com data:; frame-ancestors https://itfactor.studio https://www.itfactor.studio; base-uri 'none'; form-action 'none'

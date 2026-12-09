@@ -79,6 +79,8 @@
       }
     }
   </script>
+<link rel="stylesheet" href="/assets/css/resource-center.css">
+<script defer src="/assets/js/resource-measurement.js"></script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -88,7 +90,7 @@
 
   <div class="site-shell">
     <main class="page">
-      <header class="topbar">
+      <header class="topbar rc-header">
         <a class="brand-link" href="/">
           <img src="/assets/brand/logo-176-v1.webp" alt="iT Factor logo" width="44" height="44" loading="eager" decoding="async" />
           <span class="brand-copy">
@@ -96,19 +98,30 @@
             <span>Self Tape Studio</span>
           </span>
         </a>
-        <nav class="nav" aria-label="Primary">
-          <a class="nav-link" href="/">Home</a>
-          <a class="nav-link" href="/guides/">Help Center</a>
-          <a class="nav-link" href="/pricing/">Pricing</a>
-          <a
-            class="button"
+        <!-- rc:nav --><div class="rc-primary">
+    <nav aria-label="Primary" class="rc-desktop-nav"><a href="/">The App</a>
+<a href="/tools/">Free Tools</a>
+<a href="/resources/">Actor Resources</a>
+<a href="/guides/">Help Center</a>
+<a href="/pricing/">Pricing</a>
+<a href="/founder/kevin-barrett/" aria-current="page">About</a></nav>
+    <details class="rc-mobile-menu"><summary>Menu</summary><nav aria-label="Primary"><a href="/">The App</a>
+<a href="/tools/">Free Tools</a>
+<a href="/resources/">Actor Resources</a>
+<a href="/guides/">Help Center</a>
+<a href="/pricing/">Pricing</a>
+<a href="/founder/kevin-barrett/" aria-current="page">About</a></nav></details>
+    <a class="rc-search-link" href="/search/"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></a>
+
+    <a
+            class="button rc-download"
             href="https://apps.apple.com/us/app/it-factor-self-tape-studio/id6756082184?utm_source=itfactor.studio&amp;utm_medium=website&amp;utm_campaign=founder_nav"
             target="_blank"
             rel="noopener noreferrer"
             data-app-store-link
             data-cta-location="founder_nav_app_store"
-          >Download</a>
-        </nav>
+          >Download on the App Store</a>
+  </div><!-- /rc:nav -->
       </header>
 
       <nav class="breadcrumb-trail founder-breadcrumb" aria-label="Breadcrumb">
