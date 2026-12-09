@@ -1,5 +1,4 @@
 (function () {
-  const searchInput = document.querySelector("[data-guide-search-input]");
   const cards = Array.from(document.querySelectorAll("[data-guide-card]"));
   const chips = Array.from(document.querySelectorAll("[data-guide-category-chip]"));
   const typeChips = Array.from(document.querySelectorAll("[data-guide-type-chip]"));
@@ -7,23 +6,13 @@
   const emptyState = document.querySelector("[data-guide-empty]");
   const resetButton = document.querySelector("[data-guide-reset]");
 
-  if (!searchInput || cards.length === 0) return;
+  if (cards.length === 0) return;
 
   const params = new URLSearchParams(window.location.search);
   let activeCategory = (params.get("category") || "all").trim();
   let activeType = (params.get("type") || "all").trim();
-  let query = (params.get("q") || "").trim();
 
   const normalize = (value) => value.toLowerCase().trim();
-
-  function cardText(card) {
-    return normalize([
-      card.dataset.guideTitle || "",
-      card.dataset.guideCategories || "",
-      card.dataset.guideKeywords || "",
-      card.textContent || ""
-    ].join(" "));
-  }
 
   function cardCategories(card) {
     return (card.dataset.guideCategories || "")
@@ -49,12 +38,6 @@
   function syncUrl() {
     const nextParams = new URLSearchParams(window.location.search);
 
-    if (query) {
-      nextParams.set("q", query);
-    } else {
-      nextParams.delete("q");
-    }
-
     if (activeCategory && normalize(activeCategory) !== "all") {
       nextParams.set("category", activeCategory);
     } else {
@@ -73,7 +56,6 @@
   }
 
   function applyFilters() {
-    const normalizedQuery = normalize(query);
     const normalizedCategory = normalize(activeCategory || "all");
     const normalizedType = normalize(activeType || "all");
     let visibleCount = 0;
@@ -81,8 +63,7 @@
     cards.forEach((card) => {
       const categoryMatch = normalizedCategory === "all" || cardCategories(card).includes(normalizedCategory);
       const typeMatch = normalizedType === "all" || normalize(card.dataset.guideType || "") === normalizedType;
-      const queryMatch = !normalizedQuery || cardText(card).includes(normalizedQuery);
-      const visible = categoryMatch && typeMatch && queryMatch;
+      const visible = categoryMatch && typeMatch;
 
       card.hidden = !visible;
       if (visible) visibleCount += 1;
@@ -97,20 +78,13 @@
     }
 
     syncChips();
-    syncUrl();
   }
-
-  searchInput.value = query;
-
-  searchInput.addEventListener("input", (event) => {
-    query = event.target.value.trim();
-    applyFilters();
-  });
 
   chips.forEach((chip) => {
     chip.addEventListener("click", () => {
       activeCategory = chip.dataset.guideCategory || "all";
       applyFilters();
+      syncUrl();
     });
   });
 
@@ -118,16 +92,16 @@
     chip.addEventListener("click", () => {
       activeType = chip.dataset.guideType || "all";
       applyFilters();
+      syncUrl();
     });
   });
 
   if (resetButton) {
     resetButton.addEventListener("click", () => {
-      query = "";
       activeCategory = "all";
       activeType = "all";
-      searchInput.value = "";
       applyFilters();
+      syncUrl();
     });
   }
 

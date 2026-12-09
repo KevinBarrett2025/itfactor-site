@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#19151e">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Make a free actor size card with the measurements wardrobe requested. Preview your card, then download a landscape PDF or PNG in your browser.">
+  <title>Free Actor Size Card | iT Factor</title>
+  <link rel="canonical" href="https://itfactor.studio/tools/actor-size-card/">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./renderer.js" defer></script>
+  <script src="./card-pdf.js" defer></script>
+  <script src="./app.js" defer></script>
+<link rel="stylesheet" href="/assets/css/resource-center.css">
+<script defer src="/assets/js/resource-measurement.js"></script>
+<script defer src="/assets/js/resource-analytics.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to size card creator</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="https://itfactor.studio/" aria-label="iT Factor Self Tape Studio home">
+        <img src="./brand-mark.png" alt="" width="44" height="44">
+        <span class="brand-name">iT Factor<span class="brand-studio">Self Tape Studio</span></span>
+      </a>
+      <!-- rc:tool-nav --><div class="rc-primary">
+    <nav aria-label="Primary" class="rc-desktop-nav"><a href="/">The App</a>
+<a href="/tools/" aria-current="page">Free Tools</a>
+<a href="/resources/">Actor Resources</a>
+<a href="/guides/">Help Center</a>
+<a href="/pricing/">Pricing</a>
+<a href="/founder/kevin-barrett/">About</a></nav>
+    <details class="rc-mobile-menu"><summary>Menu</summary><nav aria-label="Primary"><a href="/">The App</a>
+<a href="/tools/" aria-current="page">Free Tools</a>
+<a href="/resources/">Actor Resources</a>
+<a href="/guides/">Help Center</a>
+<a href="/pricing/">Pricing</a>
+<a href="/founder/kevin-barrett/">About</a></nav></details>
+    <a class="rc-search-link" href="/search/"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></a>
+
+  </div><!-- /rc:tool-nav -->
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <!-- rc:tool-crumbs --><nav class="rc-crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/">Free Tools</a><span aria-hidden="true">/</span><span aria-current="page">Actor Size Card Creator</span></nav><a class="rc-native-guide" href="/guides/size-card-creator/">Size Card Creator in the iPhone app</a><!-- /rc:tool-crumbs -->
+    <header class="intro">
+      <h1 id="page-title">Free actor size card</h1>
+      <p>Wardrobe asked for your sizes? Put the details they need on one card. Add a headshot, check the crop, then save your PDF or PNG.</p>
+    </header>
+
+    <noscript><p class="notice">Enable JavaScript to preview and export your card. Your entries stay in this browser tab.</p></noscript>
+
+    <div class="workspace">
+      <section class="details" aria-labelledby="details-title">
+        <div class="section-heading">
+          <h2 id="details-title" tabindex="-1">Card details</h2>
+          <a class="preview-jump" href="#preview-title">Jump to preview <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="section-copy" id="field-hint">Enter your name and at least one size. Empty fields stay off your card.</p>
+        <form id="size-form" autocomplete="off" aria-labelledby="details-title" aria-describedby="field-hint">
+          <div class="identity">
+            <label for="actor-name">Name on card <span class="optional">(required)</span></label>
+            <input id="actor-name" type="text" required autocomplete="off" autocapitalize="words" maxlength="64" placeholder="Your stage or professional name">
+            <label for="headshot" class="photo-label">Headshot <span class="optional">(optional)</span></label>
+            <input id="headshot" class="photo-input" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="file-help photo-status">
+            <div class="photo-meta">
+              <p class="help" id="file-help">JPG, PNG or WebP, up to 8 MB. Only on this device.</p>
+              <button type="button" id="remove-headshot" class="text-button" hidden>Remove photo</button>
+            </div>
+            <p id="photo-status" class="inline-status" role="status" aria-live="polite"></p>
+            <div id="photo-framing" class="framing" role="group" aria-labelledby="framing-title" hidden>
+              <div class="framing-title"><h3 id="framing-title">Frame your headshot</h3><button type="button" class="text-button" id="reset-framing">Reset crop</button></div>
+              <div class="crop-row"><label for="photo-scale">Zoom</label><input id="photo-scale" type="range" min="1" max="3" value="1" step="0.01"></div>
+              <div class="crop-row"><label for="photo-x">Horizontal position</label><input id="photo-x" type="range" min="0" max="1" value="0.5" step="0.01"></div>
+              <div class="crop-row"><label for="photo-y">Vertical position</label><input id="photo-y" type="range" min="0" max="1" value="0.5" step="0.01"></div>
+            </div>
+          </div>
+          <fieldset>
+            <legend>Headshot details</legend>
+            <div class="units-row">
+              <label for="units">Measurement units</label>
+              <select id="units" aria-describedby="units-help">
+                <option value="in">Inches (in)</option>
+                <option value="cm">Centimeters (cm)</option>
+              </select>
+            </div>
+            <p class="help units-help" id="units-help">Height can be 6′ 1″ or 185.42 cm. For measurements, 43″ and 32½ in both work. Plain numbers use the selected unit.</p>
+            <p id="unit-status" class="inline-status" role="status" aria-live="polite"></p>
+            <div class="field-grid">
+              <div><label for="height">Height</label><input type="text" id="height" autocomplete="off" maxlength="28" spellcheck="false" placeholder="6′ 1″" aria-describedby="units-help" data-card-label="Height" data-card-group="profile" data-card-unit-from="units"></div>
+              <div><label for="weight">Weight</label><input type="text" id="weight" autocomplete="off" maxlength="28" spellcheck="false" placeholder="e.g. 145 lb or 66 kg" data-card-label="Weight" data-card-group="profile"></div>
+              <div><label for="hair">Hair</label><input type="text" id="hair" autocomplete="off" maxlength="28" spellcheck="false" placeholder="Hair color" data-card-label="Hair" data-card-group="profile"></div>
+              <div><label for="eyes">Eyes</label><input type="text" id="eyes" autocomplete="off" maxlength="28" spellcheck="false" placeholder="Eye color" data-card-label="Eyes" data-card-group="profile"></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Wardrobe sizes</legend>
+            <div class="field-grid">
+              <div><label for="chest">Chest / bust</label><input type="text" id="chest" autocomplete="off" maxlength="28" spellcheck="false" placeholder="43″" aria-describedby="units-help" data-card-label="Chest / bust" data-card-group="size" data-card-unit-from="units"></div>
+              <div><label for="waist">Waist</label><input type="text" id="waist" autocomplete="off" maxlength="28" spellcheck="false" aria-describedby="units-help" data-card-label="Waist" data-card-group="size" data-card-unit-from="units"></div>
+              <div><label for="hips">Hip</label><input type="text" id="hips" autocomplete="off" maxlength="28" spellcheck="false" aria-describedby="units-help" data-card-label="Hip" data-card-group="size" data-card-unit-from="units"></div>
+              <div><label for="inseam">Inseam</label><input type="text" id="inseam" autocomplete="off" maxlength="28" spellcheck="false" aria-describedby="units-help" data-card-label="Inseam" data-card-group="size" data-card-unit-from="units"></div>
+              <div><label for="shirt">Shirt</label><input type="text" id="shirt" autocomplete="off" maxlength="28" spellcheck="false" placeholder="e.g. M" data-card-label="Shirt" data-card-group="size"></div>
+              <div><label for="pants">Pants</label><input type="text" id="pants" autocomplete="off" maxlength="28" spellcheck="false" data-card-label="Pants" data-card-group="size"></div>
+              <div><label for="shoe">Shoes</label><input type="text" id="shoe" autocomplete="off" maxlength="28" spellcheck="false" data-card-label="Shoes" data-card-group="size" data-card-unit-from="shoe-system"></div>
+              <div><label for="shoe-system">Shoe sizing</label><select id="shoe-system"><option value="">As entered</option><option value="US women">US women</option><option value="US men">US men</option><option value="UK">UK</option><option value="EU">EU</option></select></div>
+            </div>
+          </fieldset>
+          <details class="optional-section">
+            <summary>More wardrobe sizes</summary>
+            <div class="field-grid">
+              <div><label for="jacket">Jacket</label><input type="text" id="jacket" autocomplete="off" maxlength="28" spellcheck="false" placeholder="e.g. 40L" data-card-label="Jacket" data-card-group="size"></div>
+              <div><label for="sleeve">Sleeve</label><input type="text" id="sleeve" autocomplete="off" maxlength="28" spellcheck="false" aria-describedby="units-help" data-card-label="Sleeve" data-card-group="size" data-card-unit-from="units"></div>
+              <div><label for="dress">Dress</label><input type="text" id="dress" autocomplete="off" maxlength="28" spellcheck="false" data-card-label="Dress" data-card-group="size"></div>
+              <div><label for="hat">Hat</label><input type="text" id="hat" autocomplete="off" maxlength="28" spellcheck="false" data-card-label="Hat" data-card-group="size"></div>
+              <div><label for="glove">Glove</label><input type="text" id="glove" autocomplete="off" maxlength="28" spellcheck="false" data-card-label="Glove" data-card-group="size"></div>
+              <div><label for="underbust">Underbust</label><input type="text" id="underbust" autocomplete="off" maxlength="28" spellcheck="false" aria-describedby="units-help" data-card-label="Underbust" data-card-group="size" data-card-unit-from="units"></div>
+              <div><label for="cup">Cup</label><input type="text" id="cup" autocomplete="off" maxlength="28" spellcheck="false" data-card-label="Cup" data-card-group="size"></div>
+              <div><label for="shoe-width">Shoe width</label><input type="text" id="shoe-width" autocomplete="off" maxlength="28" spellcheck="false" placeholder="e.g. narrow" data-card-label="Shoe width" data-card-group="size"></div>
+            </div>
+          </details>
+          <details class="optional-section">
+            <summary>Identity &amp; contact</summary>
+            <label for="include-identity" class="check-option"><input type="checkbox" id="include-identity" aria-controls="identity-fields" checked>Show identity and contact on card</label>
+            <fieldset id="identity-fields" class="field-grid group-fields" aria-label="Identity and contact fields">
+              <div><label for="union">Union status</label><input type="text" id="union" autocomplete="off" maxlength="64" spellcheck="false" data-card-label="Union status" data-card-group="identity"></div>
+              <div><label for="member-id">Member number</label><input type="text" id="member-id" autocomplete="off" maxlength="48" spellcheck="false" data-card-label="Member number" data-card-group="identity"></div>
+              <div><label for="location">Location / local hire</label><input type="text" id="location" autocomplete="off" maxlength="80" spellcheck="false" data-card-label="Location" data-card-group="identity"></div>
+              <div><label for="email">Email</label><input type="email" id="email" autocomplete="off" maxlength="128" spellcheck="false" data-card-label="Email" data-card-group="identity"></div>
+              <div><label for="phone">Phone</label><input type="tel" id="phone" autocomplete="off" maxlength="40" spellcheck="false" data-card-label="Phone" data-card-group="identity"></div>
+            </fieldset>
+          </details>
+          <details class="optional-section">
+            <summary>Representation</summary>
+            <label for="include-rep" class="check-option"><input type="checkbox" id="include-rep" aria-controls="rep-fields" checked>Show representative on card</label>
+            <fieldset id="rep-fields" class="field-grid group-fields" aria-label="Representation fields">
+              <div><label for="rep-type">Role</label><select id="rep-type" data-card-label="Role" data-card-group="rep"><option value="">Choose role</option><option value="Film/TV agent">Film/TV agent</option><option value="Commercial agent">Commercial agent</option><option value="Theatrical agent">Theatrical agent</option><option value="Voiceover agent">Voiceover agent</option><option value="Agent">Agent</option><option value="Manager">Manager</option><option value="Representative">Other representative</option></select></div>
+              <div><label for="rep-name">Representative name</label><input type="text" id="rep-name" autocomplete="off" maxlength="80" spellcheck="false" data-card-label="Representative name" data-card-group="rep"></div>
+              <div><label for="rep-agency">Agency or firm</label><input type="text" id="rep-agency" autocomplete="off" maxlength="80" spellcheck="false" data-card-label="Agency or firm" data-card-group="rep"></div>
+              <div><label for="rep-email">Representative email</label><input type="email" id="rep-email" autocomplete="off" maxlength="128" spellcheck="false" data-card-label="Representative email" data-card-group="rep"></div>
+              <div><label for="rep-phone">Representative phone</label><input type="tel" id="rep-phone" autocomplete="off" maxlength="40" spellcheck="false" data-card-label="Representative phone" data-card-group="rep"></div>
+            </fieldset>
+          </details>
+          <details class="optional-section">
+            <summary>Social profile links</summary>
+            <label for="include-social" class="check-option"><input type="checkbox" id="include-social" aria-controls="social-fields" checked>Show social links on card</label>
+            <fieldset id="social-fields" class="field-grid group-fields" aria-label="Social profile fields">
+              <div><label for="instagram">Instagram</label><input type="url" id="instagram" autocomplete="off" maxlength="180" spellcheck="false" placeholder="https://…" data-card-label="Instagram" data-card-group="social"></div>
+              <div><label for="facebook">Facebook</label><input type="url" id="facebook" autocomplete="off" maxlength="180" spellcheck="false" placeholder="https://…" data-card-label="Facebook" data-card-group="social"></div>
+              <div><label for="tiktok">TikTok</label><input type="url" id="tiktok" autocomplete="off" maxlength="180" spellcheck="false" placeholder="https://…" data-card-label="TikTok" data-card-group="social"></div>
+              <div><label for="imdb">IMDb</label><input type="url" id="imdb" autocomplete="off" maxlength="180" spellcheck="false" placeholder="https://…" data-card-label="IMDb" data-card-group="social"></div>
+            </fieldset>
+          </details>
+          <label for="show-logo" class="check-option"><input id="show-logo" type="checkbox" checked>Include the iT Factor watermark</label>
+          <div class="clear-row"><button type="button" class="text-button" id="reset-card">Clear all fields</button><a class="preview-jump" href="#preview-title">Review and export</a></div>
+        </form>
+      </section>
+
+      <section class="preview" aria-labelledby="preview-title">
+        <div class="preview-inner">
+          <div class="section-heading"><h2 id="preview-title" tabindex="-1">Your size card</h2><a class="preview-jump" href="#details-title">Edit details</a></div>
+          <div class="proof-stage">
+            <canvas id="card-canvas" width="1224" height="792" role="img" aria-label="Preview of your size card" aria-describedby="card-description">The card details are also available in the text preview.</canvas>
+            <p id="card-description" class="sr-only">Your size card preview will update as you type.</p>
+          </div>
+          <button type="button" class="text-button enlarge-button" id="enlarge-preview" aria-haspopup="dialog">Enlarge preview</button>
+          <div class="exports">
+            <button type="button" id="export-pdf" class="button primary">Download PDF</button>
+            <button type="button" id="export-png" class="button secondary">Download PNG</button>
+            <button type="button" id="export-print" class="text-button">Print card</button>
+          </div>
+          <p id="card-status" class="inline-status" role="status" aria-live="polite"></p>
+          <div class="generated-file" id="generated-file" hidden>
+            <a id="generated-download" target="_blank" rel="noopener">Save your file</a>
+            <button type="button" class="text-button" id="generated-share" hidden>Share file</button>
+          </div>
+          <p class="privacy">Your photo and card details stay in this tab. Save your card before you close it.</p>
+          <section id="after-export" class="app-invite" aria-labelledby="app-title" hidden>
+            <h3 id="app-title">Another audition coming up?</h3>
+            <p>Keep your size card with your self-tape workflow on iPhone.</p>
+            <a href="https://apps.apple.com/app/apple-store/id6756082184?pt=127862962&amp;ct=size_card_web&amp;mt=8" class="app-link" target="_blank" rel="noopener">See iT Factor on the App Store <span aria-hidden="true">↗</span></a>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="preview-dialog" class="zoom-dialog" aria-labelledby="enlarged-title">
+    <div class="zoom-top">
+      <h2 id="enlarged-title">Card preview</h2>
+      <form method="dialog"><button type="submit" class="button secondary" autofocus>Close preview</button></form>
+    </div>
+    <label class="check-option zoom-choice" for="full-resolution"><input type="checkbox" id="full-resolution" checked>Show at full resolution</label>
+    <div id="enlarged-scroll" class="zoom-viewport" tabindex="0" role="region" aria-label="Scrollable card preview">
+      <img id="enlarged-image" alt="Enlarged preview of your size card" width="1224" height="792" aria-describedby="card-description">
+    </div>
+  </dialog>
+</body>
+</html>

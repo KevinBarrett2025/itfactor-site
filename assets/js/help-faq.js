@@ -1,27 +1,19 @@
 (function () {
-  const searchInput = document.querySelector("[data-faq-search-input]");
   const items = Array.from(document.querySelectorAll("[data-faq-item]"));
   const groups = Array.from(document.querySelectorAll("[data-faq-group]"));
   const chips = Array.from(document.querySelectorAll("[data-faq-topic-chip]"));
   const results = document.querySelector("[data-faq-results-count]");
   const emptyState = document.querySelector("[data-faq-empty]");
 
-  if (!searchInput || items.length === 0) return;
+  if (items.length === 0) return;
 
   const params = new URLSearchParams(window.location.search);
-  let query = (params.get("q") || "").trim();
   let activeTopic = (params.get("topic") || "all").trim();
 
   const normalize = (value) => value.toLowerCase().trim();
 
   function syncUrl() {
     const nextParams = new URLSearchParams(window.location.search);
-
-    if (query) {
-      nextParams.set("q", query);
-    } else {
-      nextParams.delete("q");
-    }
 
     if (activeTopic && normalize(activeTopic) !== "all") {
       nextParams.set("topic", activeTopic);
@@ -43,22 +35,12 @@
   }
 
   function applyFilters() {
-    const normalizedQuery = normalize(query);
     const normalizedTopic = normalize(activeTopic || "all");
     let visibleCount = 0;
 
     items.forEach((item) => {
       const topic = normalize(item.dataset.faqTopic || "");
-      const text = normalize([
-        item.dataset.faqQuestion || "",
-        item.dataset.faqKeywords || "",
-        item.textContent || ""
-      ].join(" "));
-
-      const topicMatch = normalizedTopic === "all" || topic === normalizedTopic;
-      const queryMatch = !normalizedQuery || text.includes(normalizedQuery);
-      const visible = topicMatch && queryMatch;
-
+      const visible = activeTopic === "all" || topic === normalize(activeTopic);
       item.hidden = !visible;
       if (visible) visibleCount += 1;
     });
@@ -77,22 +59,27 @@
     }
 
     syncChips();
-    syncUrl();
   }
-
-  searchInput.value = query;
-
-  searchInput.addEventListener("input", (event) => {
-    query = event.target.value.trim();
-    applyFilters();
-  });
 
   chips.forEach((chip) => {
     chip.addEventListener("click", () => {
       activeTopic = chip.dataset.faqTopic || "all";
       applyFilters();
+      syncUrl();
     });
   });
 
+  function openLinkedAnswer() {
+    const id = location.hash.slice(1);
+    if (!/^answer-\d+$/.test(id)) return;
+    const answer = document.getElementById(id);
+    if (!answer) return;
+    activeTopic = 'all';
+    applyFilters();
+    answer.open = true;
+    answer.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openLinkedAnswer);
   applyFilters();
+  openLinkedAnswer();
 })();

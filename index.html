@@ -1163,6 +1163,9 @@
       }
     }
   </style>
+<link rel="stylesheet" href="/assets/css/resource-center.css">
+<script defer src="/assets/js/resource-measurement.js"></script>
+<script defer src="/assets/js/resource-analytics.js"></script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -1171,7 +1174,7 @@
   <!-- End Google Tag Manager (noscript) -->
   <div class="site-shell">
     <main class="page" id="top">
-      <header class="topbar surface" data-reveal style="--delay: 20ms;">
+      <header class="topbar rc-header surface" data-reveal style="--delay: 20ms;">
         <a class="brand-link" href="/">
           <img
             src="/assets/brand/logo-176-v1.webp"
@@ -1186,21 +1189,30 @@
             <span>Self Tape Studio</span>
           </span>
         </a>
-        <nav class="nav" aria-label="Primary">
-          <a class="nav-link is-current" href="/">Home</a>
-          <a class="nav-link" href="/guides/">Help Center</a>
-          <a class="nav-link" href="/pricing/">Pricing</a>
-          <a
-            class="nav-download"
+        <!-- rc:nav --><div class="rc-primary">
+    <nav aria-label="Primary" class="rc-desktop-nav"><a href="/" aria-current="page">The App</a>
+<a href="/tools/">Free Tools</a>
+<a href="/resources/">Actor Resources</a>
+<a href="/guides/">Help Center</a>
+<a href="/pricing/">Pricing</a>
+<a href="/founder/kevin-barrett/">About</a></nav>
+    <details class="rc-mobile-menu"><summary>Menu</summary><nav aria-label="Primary"><a href="/" aria-current="page">The App</a>
+<a href="/tools/">Free Tools</a>
+<a href="/resources/">Actor Resources</a>
+<a href="/guides/">Help Center</a>
+<a href="/pricing/">Pricing</a>
+<a href="/founder/kevin-barrett/">About</a></nav></details>
+    <a class="rc-search-link" href="/search/"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></a>
+
+    <a
+            class="nav-download rc-download"
             href="https://apps.apple.com/us/app/it-factor-self-tape-studio/id6756082184?utm_source=itfactor.studio&utm_medium=website&utm_campaign=homepage_nav"
             target="_blank"
             rel="noopener noreferrer"
             data-app-store-link
             data-cta-location="homepage_nav_app_store"
-          >
-            Download
-          </a>
-        </nav>
+          >Download on the App Store</a>
+  </div><!-- /rc:nav -->
       </header>
 
       <section class="hero surface" data-reveal style="--delay: 60ms;">
@@ -1269,6 +1281,7 @@
         </figure>
       </section>
 
+      <!-- rc:home --><section class="rc-home-entry" aria-labelledby="rc-home-title"><h2 id="rc-home-title">Tools and guidance for your next audition</h2><div class="rc-card-grid"><article class="rc-card"><h3><a href="/#showcase">Explore the app</a></h3><p>See the iPhone workflow from recording to export.</p></article><article class="rc-card"><h3><a href="/tools/actor-size-card/">Actor Size Card Creator</a></h3><p>Build a wardrobe size card and download a PDF or PNG in your browser.</p></article><article class="rc-card"><h3><a href="/resources/">Improve your self-tapes</a></h3><p>Start with setup, slating and submission advice.</p></article><article class="rc-card"><h3><a href="/guides/">Find app instructions</a></h3><p>Get help with ActorKit, recording and delivery.</p></article></div></section><!-- /rc:home -->
       <section class="showcase-intro" id="showcase" data-reveal style="--delay: 140ms;">
         <p class="section-kicker">Product Showcase</p>
         <h2>Every part of the workflow, designed to feel polished from the first take.</h2>
@@ -1287,6 +1300,7 @@
               Build your actor profile, keep your materials close, and generate polished details
               fast. iT Factor starts with the essentials and makes them feel production-ready.
             </p>
+            <p><a class="text-link" href="/tools/actor-size-card/">Make a free actor size card in your browser</a></p>
           </div>
 
           <div class="story-media">
@@ -1381,7 +1395,7 @@
           </div>
         </article>
 
-        <article class="story story--reverse surface" data-reveal style="--delay: 380ms;">
+        <article id="apple-watch" class="story story--reverse surface" data-reveal style="--delay: 380ms;">
           <div class="story-copy">
             <p class="section-kicker">Always Within Reach</p>
             <h2>Remote control on your wrist. Secure backup behind the scenes.</h2>
