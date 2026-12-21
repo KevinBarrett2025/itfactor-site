@@ -7,6 +7,8 @@
   const handoffKey = 'itfactor-search-result';
   const path = location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
   const sourcePages = new Set(['/search/', '/guides/', '/faq/', '/tools/actor-size-card/']);
+  const bingo = path === '/bingocompanion/' && typeof window.bingoVisit === 'function';
+  if (bingo) sourcePages.add(path);
   let frame;
   let loaded = false;
   const queue = [];
@@ -38,6 +40,10 @@
     frame.addEventListener('load', () => {
       if (frame !== activeFrame || !allowed) return;
       loaded = true;
+      if (bingo && !recordedVisit) {
+        window.bingoVisit();
+        recordedVisit = true;
+      }
       if (path === '/tools/actor-size-card/' && !recordedVisit) {
         send({event:'size_card_page_visit', path, ...cardAttribution()});
         recordedVisit = true;
@@ -105,6 +111,11 @@
 
   document.addEventListener('itfactor:measurement', ({detail}) => {
     if (!allowed) return;
+    if (bingo) {
+      const {event, phase, source, medium, campaign} = detail || {};
+      send({event, path, phase, source, medium, campaign});
+      return;
+    }
     const {event, result_count, result_id} = detail || {};
     const payload = {event, path, result_count, result_id};
     if (path === '/tools/actor-size-card/') Object.assign(payload, cardAttribution());
